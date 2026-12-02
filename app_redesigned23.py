@@ -596,9 +596,9 @@ html(f"""
 
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_DIR = BASE_DIR / "models"
-EXPANDED_MODEL_DIR = BASE_DIR / "expanded_training_output"
+EXPANDED_MODEL_DIR = BASE_DIR / "expanded_training_output_v2"
 
-DISEASE_MODEL_PATH = EXPANDED_MODEL_DIR / "cropcare_33class.keras"
+DISEASE_MODEL_PATH = EXPANDED_MODEL_DIR / "cropcare_33class_best.keras"
 CLASS_NAMES_PATH = EXPANDED_MODEL_DIR / "class_names.json"
 VALIDATOR_MODEL_PATH = MODEL_DIR / "crop_validator.keras"
 

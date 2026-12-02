@@ -27,3 +27,11 @@ improved_training/cleaned_combined_dataset/
 *.log
 disease_errors_page_*.png
 misclassification_report.json
+
+# CropCare AI - ignored files
+expanded_dataset/
+cropcare-dataset/
+venv/
+cropcare-win/
+__pycache__/
+*.pyc
