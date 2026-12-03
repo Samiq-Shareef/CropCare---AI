@@ -1344,58 +1344,114 @@ def render_report(result):
         sym_title, sym_text = "Symptoms", display_info["symptoms"]
         gd_title, gd_text = "General management guidance", display_info["guidance"]
 
-    # ---- Top 3 chart ----
-    bars = ""
-    for rank, (class_name, probability) in enumerate(top3, start=1):
-        candidate_info = disease_info.get(class_name, {})
-        candidate_crop = candidate_info.get("crop", "Unknown crop")
-        display_name = candidate_info.get("status", class_name)
-        width = max(0.0, min(probability, 1.0)) * 100
-        first = " first" if rank == 1 else ""
-        bars += f"""
-        <div class="bar-row{first}">
-            <div class="lbl"><span><em>{rank}</em>{esc(candidate_crop)} — {esc(display_name)}</span><b>{probability * 100:.2f}%</b></div>
-            <div class="bar"><i style="width:{width:.2f}%"></i></div>
-        </div>
-        """
+    # ---- Crop Health Summary (replaces Top 3 predictions) ----
+    summary_crop = ai_info["crop"]
+    summary_condition = ai_info["status"]
+
+    if summary_condition == "Healthy":
+        summary_note = (
+            f"The model classified this image as a healthy "
+            f"{summary_crop} leaf."
+        )
+    else:
+        summary_note = (
+            f"The model's leading classification is "
+            f"{summary_condition} for {summary_crop}."
+        )
 
     subhead(sec_title)
 
     html(f"""
     <div class="rep-body">
         <div class="paper">
-            <h4>Top 3 predictions</h4>
-            <p>The three highest-scoring classes, exactly as the model produced them.</p>
-            <div class="bars">{bars}</div>
-            <div class="scale"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+            <h4>Crop Health Summary</h4>
+            <p>{esc(summary_note)}</p>
+
+            <div style="
+                display:grid;
+                grid-template-columns:repeat(3,minmax(0,1fr));
+                gap:12px;
+                margin-top:20px;
+            ">
+                <div style="
+                    background:#edf4ed;
+                    border-radius:14px;
+                    padding:16px;
+                ">
+                    <small style="color:#55695d;">Predicted Crop</small>
+                    <div style="
+                        font-family:var(--serif);
+                        font-size:1.45rem;
+                        font-weight:600;
+                        color:#10261d;
+                        margin-top:5px;
+                    ">{esc(summary_crop)}</div>
+                </div>
+
+                <div style="
+                    background:#edf4ed;
+                    border-radius:14px;
+                    padding:16px;
+                ">
+                    <small style="color:#55695d;">Predicted Condition</small>
+                    <div style="
+                        font-family:var(--serif);
+                        font-size:1.45rem;
+                        font-weight:600;
+                        color:#10261d;
+                        margin-top:5px;
+                    ">{esc(summary_condition)}</div>
+                </div>
+
+                <div style="
+                    background:#edf4ed;
+                    border-radius:14px;
+                    padding:16px;
+                ">
+                    <small style="color:#55695d;">Model Score</small>
+                    <div style="
+                        font-family:var(--serif);
+                        font-size:1.45rem;
+                        font-weight:600;
+                        color:#10261d;
+                        margin-top:5px;
+                    ">{confidence_percent:.2f}%</div>
+                </div>
+            </div>
         </div>
+
         <div class="stack">
             <div class="panel">
                 <h4>{ov_title}</h4>
-                <div class="kv"><span>{ov_crop}</span><b>{esc(display_info['crop'])}</b></div>
-                <div class="kv"><span>{ov_cond}</span><b>{esc(display_info['status'])}</b></div>
-                <div class="kv"><span>{ov_src}</span><b>{src_text}</b></div>
+                <div class="kv">
+                    <span>{ov_crop}</span>
+                    <b>{esc(display_info['crop'])}</b>
+                </div>
+                <div class="kv">
+                    <span>{ov_cond}</span>
+                    <b>{esc(display_info['status'])}</b>
+                </div>
+                <div class="kv">
+                    <span>{ov_src}</span>
+                    <b>{src_text}</b>
+                </div>
             </div>
-            <div class="panel symptoms"><h4>{sym_title}</h4><p>{sym_text}</p></div>
-            <div class="panel guide"><h4>{gd_title}</h4><p>{gd_text}</p></div>
+
+            <div class="panel symptoms">
+                <h4>{sym_title}</h4>
+                <p>{sym_text}</p>
+            </div>
+
+            <div class="panel guide">
+                <h4>{gd_title}</h4>
+                <p>{gd_text}</p>
+            </div>
         </div>
     </div>
     """)
 
-    st.write("")
 
-    st.warning(
-        "Important: a high confidence score does not guarantee a correct "
-        "diagnosis. This model has previously confused healthy leaves with "
-        "Late Blight. Do not use this result alone to decide treatment."
-    )
-    st.caption(
-        "The top-three scores above are the model's actual outputs. "
-        "A manual demo label, if selected, does not alter those scores "
-        "or retrain the model."
-    )
-
-
+# Render the latest diagnostic report before showing the session history.
 if st.session_state.last_result is not None:
     render_report(st.session_state.last_result)
 
