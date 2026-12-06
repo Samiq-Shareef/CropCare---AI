@@ -61,7 +61,8 @@ CropCare AI uses publicly available plant-leaf image datasets as data sources fo
 CropCare---AI/
 ├── main.py                   # M1 Unit 1 console program
 ├── app_redesigned.py
-├── app_redesigned23.py       # Current redesigned Streamlit application
+├── app.py                    # Main bilingual English/Kannada Streamlit application
+├── app_redesigned23.py       # Previous redesigned version
 ├── requirements.txt
 ├── run_cropcare.bat          # Windows launcher (expects a local venv/)
 ├── models/
@@ -131,11 +132,21 @@ python main.py
 
 ### 5. Start the Streamlit application
 
-Run the current redesigned app:
+Run the latest bilingual English/Kannada application:
 
 ```bash
-streamlit run app_redesigned23.py
+streamlit run app.py
 ```
+
+The language selector is in the sidebar. The app loads the 33-class disease model and class labels from `expanded_training_output_v2/`, and the crop-image validator from `models/`. The optional hero photograph at `assets/hero.jpg` is not required; the app generates its own illustration when that file is absent.
+
+### 6. Deploy on Streamlit Community Cloud
+
+1. Open [Streamlit Community Cloud](https://share.streamlit.io/) and sign in with GitHub.
+2. Choose **Create app** → **Yup, I have an app**.
+3. Select repository `leelaprasadkr/CropCare---AI`, branch `main`, and entrypoint `app.py`.
+4. In **Advanced settings**, select Python **3.12**, then deploy.
+5. After the first deployment, future commits to `main` are automatically redeployed by Community Cloud.
 
 Streamlit will print a local URL (usually `http://localhost:8501`) to open in your browser.
 
