@@ -12,10 +12,10 @@ REVA University
 
 | Name | SRN | GitHub username |
 |---|---|---|
-| Team member 1 | Add SRN | Add GitHub username |
-| Team member 2 | Add SRN | Add GitHub username |
-| Team member 3 | Add SRN | Add GitHub username |
-| Team member 4 | Add SRN | Add GitHub username |
+| Leela Prasad K.R. | R25EV019 | [leelaprasadkr](https://github.com/leelaprasadkr) |
+| Nisha Amashi | R25EV030 | [Nisha-Amashi](https://github.com/Nisha-Amashi) |
+| Shayan Shareef | R25EV048 | [Shayanshareef-dev](https://github.com/Shayanshareef-dev) |
+| Shreyas R Kamath | R25EV050 | [Shreyaskamath1921](https://github.com/Shreyaskamath1921) |
 
 ## What this project does
 
@@ -43,6 +43,7 @@ CropCare AI is a machine-learning-based application intended to help users ident
 
 ```text
 CropCare---AI/
+├── main.py                   # M1 Unit 1 console program
 ├── app_redesigned.py
 ├── app_redesigned23.py       # Current redesigned Streamlit application
 ├── requirements.txt
@@ -104,7 +105,15 @@ pip install -r requirements.txt
 
 TensorFlow installation can depend on your operating system, Python version and hardware. Use a TensorFlow-supported Python environment if installation fails.
 
-### 4. Start the application
+### 4. Run the M1 console program
+
+The M1 program is a separate Python console milestone. It records crop-health observations and provides simple rule-based risk guidance using only Unit 1 constructs.
+
+```bash
+python main.py
+```
+
+### 5. Start the Streamlit application
 
 Run the current redesigned app:
 
@@ -123,14 +132,14 @@ The `models/` directory contains the main application model, a crop validator an
 ## Project milestones
 
 - [x] **M0 — Repository setup:** project repository and initial application assets are present.
-- [ ] **M1 — Working console program:** create `main.py` for the course milestone using only Unit 1 Python constructs. The console program must demonstrate user input, a decision and a loop, data stored in a list or dictionary, and a formatted report using f-strings. It must not use functions or classes.
-- [ ] **README completion:** fill in the team table with each member's correct name, SRN and GitHub username; verify the project description and run instructions.
+- [x] **M1 — Working console program:** `main.py` records crop-health observations, applies transparent rule-based risk guidance, stores entries in a list of dictionaries, and prints a formatted report. It uses only Unit 1 constructs and contains no functions, classes or imports.
+- [x] **README team table:** names, SRNs and GitHub usernames added; verify all handles with the team before submission.
 - [ ] **Team contribution:** every group member must make at least one meaningful commit under their own GitHub account.
 - [ ] **Submission check:** push all required files and verify that the repository is visible on GitHub.
 
 ## Course assignment note
 
-The course assignment asks the **group repository** to contain the team charter, project description and milestone checklist in this README, along with the M1 console program as `main.py`. The M1 program is a separate course deliverable; the Streamlit application in this repository does not by itself replace that required console program.
+The course assignment asks the **group repository** to contain the team charter, project description and milestone checklist in this README, along with the M1 console program as `main.py`. The M1 program is a separate course deliverable; the Streamlit application in this repository does not by itself replace that required console program. The console program gives rule-based field-observation guidance only; it does not load or execute the CropCare AI image-classification model.
 
 ## Disclaimer
 
