@@ -8,8 +8,6 @@ REVA University
 
 ## Team
 
-> Complete this table with the details of every group member before submission.
-
 | Name | SRN | GitHub username |
 |---|---|---|
 | Leela Prasad K.R. | R25EV019 | [leelaprasadkr](https://github.com/leelaprasadkr) |
