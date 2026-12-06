@@ -37,6 +37,24 @@ CropCare AI is a machine-learning-based application intended to help users ident
 - **Matplotlib** — visualisation support.
 - **Scikit-learn** — machine-learning utilities.
 
+## Datasets and data sources
+
+CropCare AI uses publicly available plant-leaf image datasets as data sources for model development and evaluation. The links below point to the original dataset repositories and distribution pages.
+
+### 1. PlantVillage
+
+- **GitHub repository:** https://github.com/spMohanty/PlantVillage-Dataset
+- **Hugging Face dataset:** https://huggingface.co/datasets/mohanty/PlantVillage
+- Contains labelled images of healthy and diseased plant leaves. The repository documents colour, grayscale and segmented image versions.
+
+### 2. PlantDoc
+
+- **Cropped-PlantDoc classification dataset:** https://github.com/pratikkayal/PlantDoc-Dataset
+- **PlantDoc object-detection dataset:** https://github.com/pratikkayal/PlantDoc-Object-Detection-Dataset
+- The PlantDoc paper repository describes 2,598 images across 13 plant species and up to 17 disease classes. The object-detection dataset is provided separately.
+
+**Dataset note:** These are external dataset sources; the full datasets are not stored in this GitHub repository. Refer to each source's README and licence before downloading, redistributing or using its data. Dataset class names and splits should be checked against the labels and preprocessing used by the CropCare AI models.
+
 ## Repository structure
 
 ```text
