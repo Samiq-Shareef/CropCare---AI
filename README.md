@@ -1,0 +1,143 @@
+# CropCare AI
+
+**AI-Based Crop Disease Detection and Crop Identification**
+
+Python Programming and Applications — Course Project  
+III Semester B.Tech. Robotics & AI, School of ECE  
+REVA University
+
+## Team
+
+> Complete this table with the details of every group member before submission.
+
+| Name | SRN | GitHub username |
+|---|---|---|
+| Team member 1 | Add SRN | Add GitHub username |
+| Team member 2 | Add SRN | Add GitHub username |
+| Team member 3 | Add SRN | Add GitHub username |
+| Team member 4 | Add SRN | Add GitHub username |
+
+## What this project does
+
+CropCare AI is a machine-learning-based application intended to help users identify crop leaves and recognise possible diseases from leaf images. The user provides an image through the application, and the trained image-classification model analyses it and displays a predicted class. The repository includes a Streamlit interface, TensorFlow/Keras model files, and class-name data used by the application. The project is intended as a student prototype and its predictions should be treated as decision-support information, not as a substitute for confirmation by an agricultural expert.
+
+## Main features
+
+- Upload a crop-leaf image through a Streamlit web interface.
+- Use a trained TensorFlow/Keras model to classify supported leaf categories.
+- Display the predicted class through the application.
+- Keep model files and their class-name mapping in the repository.
+- Provide a user interface designed for CropCare AI.
+
+## Technologies used
+
+- **Python** — application logic.
+- **Streamlit** — interactive web interface.
+- **TensorFlow / Keras** — loading and running trained classification models.
+- **NumPy** — numerical operations.
+- **Pillow** — image handling.
+- **Matplotlib** — visualisation support.
+- **Scikit-learn** — machine-learning utilities.
+
+## Repository structure
+
+```text
+CropCare---AI/
+├── app_redesigned.py
+├── app_redesigned23.py       # Current redesigned Streamlit application
+├── requirements.txt
+├── run_cropcare.bat          # Windows launcher (expects a local venv/)
+├── models/
+│   ├── best_cropcare_model.keras
+│   ├── class_names.json
+│   └── crop_validator.keras
+├── expanded_training_output/
+│   ├── class_names.json
+│   └── cropcare_33class.keras
+├── expanded_training_output_v2/
+│   ├── class_names.json
+│   └── cropcare_33class_best.keras
+├── .devcontainer/
+└── .gitignore
+```
+
+The repository also contains additional development and training assets. The folder listing above highlights the main application, dependency file and model locations.
+
+## How to run it
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/leelaprasadkr/CropCare---AI.git
+cd CropCare---AI
+```
+
+### 2. Create and activate a virtual environment
+
+**Windows PowerShell:**
+
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+```
+
+**Windows Command Prompt:**
+
+```bat
+python -m venv venv
+venv\Scripts\activate
+```
+
+**Linux / macOS:**
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+TensorFlow installation can depend on your operating system, Python version and hardware. Use a TensorFlow-supported Python environment if installation fails.
+
+### 4. Start the application
+
+Run the current redesigned app:
+
+```bash
+streamlit run app_redesigned23.py
+```
+
+Streamlit will print a local URL (usually `http://localhost:8501`) to open in your browser.
+
+**Windows launcher:** after creating the local `venv` and installing the dependencies into it, you can also double-click `run_cropcare.bat`. The batch file specifically looks for `venv\Scripts\python.exe` and starts `app_redesigned23.py`.
+
+## Models and class labels
+
+The `models/` directory contains the main application model, a crop validator and the corresponding class-name JSON file. The expanded training-output directories contain additional model artefacts and class-name data. Use the model and class mapping expected by the application code; the labels in a JSON file must match the output order of its associated model.
+
+## Project milestones
+
+- [x] **M0 — Repository setup:** project repository and initial application assets are present.
+- [ ] **M1 — Working console program:** create `main.py` for the course milestone using only Unit 1 Python constructs. The console program must demonstrate user input, a decision and a loop, data stored in a list or dictionary, and a formatted report using f-strings. It must not use functions or classes.
+- [ ] **README completion:** fill in the team table with each member's correct name, SRN and GitHub username; verify the project description and run instructions.
+- [ ] **Team contribution:** every group member must make at least one meaningful commit under their own GitHub account.
+- [ ] **Submission check:** push all required files and verify that the repository is visible on GitHub.
+
+## Course assignment note
+
+The course assignment asks the **group repository** to contain the team charter, project description and milestone checklist in this README, along with the M1 console program as `main.py`. The M1 program is a separate course deliverable; the Streamlit application in this repository does not by itself replace that required console program.
+
+## Disclaimer
+
+CropCare AI is an academic prototype. Model predictions may be incorrect, especially for images, crops or disease classes not represented in the training data. Confirm important crop-health decisions with a qualified agricultural professional.
+
+---
+
+**Project:** CropCare AI  
+**Course:** Python Programming and Applications  
+**Institution:** REVA University, School of ECE
