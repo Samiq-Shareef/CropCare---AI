@@ -21,8 +21,8 @@ if not exist "venv\Scripts\python.exe" (
 )
 
 REM Check main application
-if not exist "app_redesigned23.py" (
-    echo ERROR: app_redesigned23.py not found.
+if not exist "app.py" (
+    echo ERROR: app.py not found.
     pause
     exit /b 1
 )
@@ -31,7 +31,7 @@ echo Starting CropCare AI...
 echo.
 
 REM Launch Streamlit
-"venv\Scripts\python.exe" -m streamlit run "app_redesigned23.py"
+"venv\Scripts\python.exe" -m streamlit run "app.py"
 
 if errorlevel 1 (
     echo.
