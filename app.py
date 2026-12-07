@@ -230,10 +230,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--lime); outline-
 .st-key-session_analytics [data-testid="stMetricLabel"] p,
 .st-key-session_analytics [data-testid="stMetricValue"] { color: var(--ivory); }
 .st-key-session_analytics [data-testid="stMetric"] { padding: .7rem .9rem; }
-.st-key-session_analytics [data-testid="stDownloadButton"] button {
-    color: var(--ivory); border-color: var(--line); background: var(--glass-2);
+.st-key-session_analytics .analytics-download {
+    display: inline-block; padding: .65rem 1rem; border-radius: 999px;
+    color: var(--ivory); border: 1px solid var(--line);
+    background: var(--glass-2); text-decoration: none; font-weight: 700;
 }
-.st-key-session_analytics [data-testid="stDownloadButton"] button:hover {
+.st-key-session_analytics .analytics-download:hover,
+.st-key-session_analytics .analytics-download:focus-visible {
     color: var(--lime); border-color: var(--lime);
 }
 .st-key-session_analytics [data-testid="stImage"] img { border-radius: 14px; }

@@ -1,6 +1,7 @@
 """Streamlit controls and views for the current session's analytics."""
 
-from hashlib import sha256
+from base64 import b64encode
+from html import escape
 
 import streamlit as st
 
@@ -107,11 +108,10 @@ def render_history_dashboard(records, *, is_kannada=False):
         }).rename_axis(tr("Predicted crop")).reset_index()
         st.dataframe(table, hide_index=True, use_container_width=True)
     csv = filtered.to_csv(index=False).encode("utf-8")
-    export_id = sha256(csv).hexdigest()
-    st.download_button(
-        tr("Download filtered CSV"),
-        csv,
-        file_name="cropcare-session-analytics.csv",
-        mime="text/csv",
-        key=f"analytics_download_{export_id}",
+    encoded = b64encode(csv).decode("ascii")
+    label = escape(tr("Download filtered CSV"))
+    st.markdown(
+        f'<a class="analytics-download" download="cropcare-session-analytics.csv" '
+        f'href="data:text/csv;charset=utf-8;base64,{encoded}">{label}</a>',
+        unsafe_allow_html=True,
     )
