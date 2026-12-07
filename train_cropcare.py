@@ -84,8 +84,7 @@ def train(args):
     validation = load_split(val_dir, classes, args.batch_size, shuffle=False, seed=args.seed)
     model, backbone = build_classifier(len(classes))
     output.mkdir(parents=True, exist_ok=False)
-    (output / "class_names.json").write_text(json.dumps(classes, indent=2) + "
-", encoding="utf-8")
+    (output / "class_names.json").write_text(json.dumps(classes, indent=2) + "\n", encoding="utf-8")
     checkpoint = keras.callbacks.ModelCheckpoint(
         output / "best.keras", monitor="val_loss", mode="min", save_best_only=True
     )
@@ -120,8 +119,7 @@ def train(args):
         "fine_tuning_history": fine_history,
         "best_validation_metrics": evaluation,
     }
-    (output / "metrics.json").write_text(json.dumps(report, indent=2) + "
-", encoding="utf-8")
+    (output / "metrics.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
 
 def positive_int(raw):
