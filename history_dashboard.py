@@ -63,18 +63,18 @@ def render_history_dashboard(records, *, is_kannada=False):
     left, right = st.columns(2)
     crop = left.selectbox(
         tr("Predicted crop"),
-        [None, *sorted(frame["crop"].unique())],
-        format_func=lambda value: tr("All crops") if value is None else value,
+        ["", *sorted(frame["crop"].unique())],
+        format_func=lambda value: value or tr("All crops"),
         key="analytics_crop",
     )
     source = right.selectbox(
         tr("Label source"),
-        [None, *[source for source in (MODEL, MANUAL, UNKNOWN) if source in set(frame["source"])]],
-        format_func=lambda value: tr("All sources") if value is None else tr(value),
+        ["", MODEL, MANUAL, UNKNOWN],
+        format_func=lambda value: tr(value or "All sources"),
         key="analytics_source",
     )
 
-    filtered = filter_history(frame, crop=crop, source=source)
+    filtered = filter_history(frame, crop=crop or None, source=source or None)
     if filtered.empty:
         st.info(tr("No analyses match these filters. Change either filter to see more results."))
         return
