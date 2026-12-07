@@ -2,6 +2,7 @@
 
 from collections.abc import Iterable, Mapping
 
+import numpy as np
 import pandas as pd
 
 MODEL = "AI model"
@@ -36,3 +37,38 @@ def history_frame(records: Iterable[Mapping]) -> pd.DataFrame:
     frame = pd.DataFrame.from_records(rows, columns=COLUMNS)
     frame["model_confidence_pct"] = pd.to_numeric(frame["model_confidence_pct"])
     return frame
+
+
+def filter_history(
+    frame: pd.DataFrame, *, crop: str | None = None, source: str | None = None
+) -> pd.DataFrame:
+    """Filter by the model's predicted crop and the displayed label source."""
+    mask = pd.Series(True, index=frame.index)
+    if crop is not None:
+        mask &= frame["crop"].eq(crop)
+    if source is not None:
+        mask &= frame["source"].eq(source)
+    return frame.loc[mask]
+
+
+def history_summary(frame: pd.DataFrame) -> dict:
+    """Summarize filtered rows, with confidence measured from AI labels only."""
+    counts = frame["source"].value_counts()
+    scores = frame.loc[frame["source"].eq(MODEL), "model_confidence_pct"]
+    samples = scores.to_numpy(dtype=float, na_value=np.nan)
+    samples = samples[np.isfinite(samples)]
+    return {
+        "total": len(frame),
+        "model": int(counts.get(MODEL, 0)),
+        "manual": int(counts.get(MANUAL, 0)),
+        "mean_confidence": float(np.mean(samples)) if samples.size else None,
+        "confidence_samples": int(samples.size),
+    }
+
+
+def crop_counts(frame: pd.DataFrame) -> pd.DataFrame:
+    """Count label sources for each predicted crop in descending total order."""
+    counts = pd.crosstab(frame["crop"], frame["source"])
+    counts = counts.reindex(columns=[MODEL, MANUAL, UNKNOWN], fill_value=0)
+    order = counts.sum(axis=1).sort_values(ascending=False, kind="stable").index
+    return counts.loc[order]
