@@ -633,12 +633,12 @@ DISEASE_THRESHOLD = 0.60
 
 @st.cache_resource
 def load_disease_model():
-    return tf.keras.models.load_model(DISEASE_MODEL_PATH)
+    return tf.keras.models.load_model(DISEASE_MODEL_PATH, compile=False)
 
 
 @st.cache_resource
 def load_validator_model():
-    return tf.keras.models.load_model(VALIDATOR_MODEL_PATH)
+    return tf.keras.models.load_model(VALIDATOR_MODEL_PATH, compile=False)
 
 
 @st.cache_data
