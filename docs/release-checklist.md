@@ -7,6 +7,12 @@
 - Mean AI confidence with the number of valid model-labelled scores behind it.
 - A filtered CSV export containing analysis metadata.
 
+## M4 branch verification
+
+- Six automated checks passed on Python 3.11, including Streamlit reruns, both language settings, filtered export data and history reset.
+- A local Chrome smoke test exercised a corrupt upload, real inference on a synthetic PNG, a manual demo selection, CSV download and the Kannada view.
+- The M3 validation and persistence branches still need to be integrated and tested with this change.
+
 ## Before tagging
 
 - [ ] Review the pull requests for [validation](https://github.com/leelaprasadkr/CropCare---AI/issues/1), [persistent records](https://github.com/leelaprasadkr/CropCare---AI/issues/3), and [analytics](https://github.com/leelaprasadkr/CropCare---AI/issues/2). Each PR needs its own test evidence and a genuine peer review.

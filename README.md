@@ -172,6 +172,14 @@ Streamlit will print a local URL (usually `http://localhost:8501`) to open in yo
 
 The analytics panel reads the current Streamlit session. Use **Clear History** to reset the existing timeline and analytics together. The new controls and explanations follow the language selector. Chart legends and model data labels are in English.
 
+### Screenshots
+
+The screenshots show the running app after two analyses of a synthetic test image: one model label and one manual demo selection. The scores illustrate the interface and do not measure model accuracy.
+
+![English session analytics with filters, metrics, a stacked chart and CSV download](docs/screenshots/session-analytics.png)
+
+[View the Kannada interface](docs/screenshots/session-analytics-kannada.png)
+
 ## Run the checks
 
 From the repository root with the virtual environment active:
