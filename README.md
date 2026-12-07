@@ -164,7 +164,7 @@ Streamlit will print a local URL (usually `http://localhost:8501`) to open in yo
 2. Select **Analytics** in the sidebar or scroll past **Prediction history**.
 3. Filter by **Predicted crop** or **Label source**. The crop comes from the model prediction. A manually selected demo label is counted separately from an AI label.
 4. Check **Mean AI confidence** and its sample count. This is an average of valid scores from model-labelled records, not a measurement of correctness or disease severity.
-5. Select **Download filtered CSV** to save the displayed subset. The export includes analysis metadata and omits thumbnails and uploaded images.
+5. Open **View chart data** to read the plotted counts in a table. Select **Download filtered CSV** to save the displayed subset. The export includes analysis metadata and omits thumbnails and uploaded images.
 
 The analytics panel reads the current Streamlit session. Use **Clear History** to reset the existing timeline and analytics together. The new controls and explanations follow the language selector. Chart legends and model data labels are in English.
 

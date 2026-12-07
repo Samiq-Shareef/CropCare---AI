@@ -40,6 +40,7 @@ KANNADA = {
     "Confidence samples: {valid} of {total} AI labels.": (
         "ವಿಶ್ವಾಸದ ಮಾದರಿಗಳು: {total} AI ಫಲಿತಾಂಶಗಳಲ್ಲಿ {valid}."
     ),
+    "View chart data": "ಚಾರ್ಟ್‌ನ ದತ್ತಾಂಶವನ್ನು ನೋಡಿ",
     "Download filtered CSV": "ಫಿಲ್ಟರ್ ಮಾಡಿದ CSV ಅನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
     "Crop activity by label source": "ಫಲಿತಾಂಶದ ಮೂಲದ ಪ್ರಕಾರ ಬೆಳೆಯ ಚಟುವಟಿಕೆ",
 }
@@ -91,10 +92,18 @@ def render_history_dashboard(records, *, is_kannada=False):
         valid=summary["confidence_samples"], total=summary["model"]
     ))
     st.markdown(f"**{tr('Crop activity by label source')}**")
+    counts = crop_counts(filtered)
     st.pyplot(crop_activity_chart(
-        crop_counts(filtered),
+        counts,
         {"axis": "Analyses", MODEL: "AI labels", MANUAL: "Manual labels", UNKNOWN: "Unknown"},
     ))
+    with st.expander(tr("View chart data")):
+        table = counts.rename(columns={
+            MODEL: tr("AI labels"),
+            MANUAL: tr("Manual labels"),
+            UNKNOWN: tr(UNKNOWN),
+        }).rename_axis(tr("Predicted crop")).reset_index()
+        st.dataframe(table, hide_index=True, use_container_width=True)
     st.download_button(
         tr("Download filtered CSV"),
         filtered.to_csv(index=False).encode("utf-8"),
