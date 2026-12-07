@@ -13,7 +13,8 @@ APP = Path(__file__).resolve().parents[1] / "app.py"
 
 class AppHistoryTests(unittest.TestCase):
     def setUp(self):
-        self.app = AppTest.from_file(str(APP), default_timeout=45)
+        # The first run imports TensorFlow and loads the checked-in models.
+        self.app = AppTest.from_file(str(APP), default_timeout=150)
 
     def test_empty_history_with_bilingual_navigation(self):
         self.app.run()
