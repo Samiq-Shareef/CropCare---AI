@@ -6,7 +6,7 @@ Python Programming and Applications — Course Project
 III Semester B.Tech. Robotics & AI, School of ECE  
 REVA University
 
-## Team
+## Project team
 
 | Name | SRN | GitHub username |
 |---|---|---|
@@ -17,7 +17,7 @@ REVA University
 
 ## What this project does
 
-CropCare AI is a machine-learning-based application intended to help users identify crop leaves and recognise possible diseases from leaf images. The user provides an image through the application, and the trained image-classification model analyses it and displays a predicted class. The repository includes a Streamlit interface, TensorFlow/Keras model files, and class-name data used by the application. The project is intended as a student prototype and its predictions should be treated as decision-support information, not as a substitute for confirmation by an agricultural expert.
+CropCare AI is a Python course project that analyses leaf photographs from nine crops and predicts one of 33 crop-health classes. The Streamlit app accepts an image, runs crop screening and MobileNetV2 classification, and displays the predicted condition, confidence, top alternatives and session history. The M1 console exercise remains available through `main.py`.
 
 ## Main features
 
@@ -30,32 +30,23 @@ CropCare AI is a machine-learning-based application intended to help users ident
 
 ## Technologies used
 
-- **Python** — application logic.
-- **Streamlit** — interactive web interface.
+- **Python and Streamlit** — application logic, interactive inputs, results and the analytics dashboard. The Python source embeds HTML and CSS for visual styling. Streamlit supplies the browser frontend, so there is no separate frontend application.
 - **TensorFlow / Keras** — loading and running trained classification models.
 - **NumPy** — numerical operations and mean model confidence.
 - **Pandas** — analytics tables, filters, grouped counts and CSV export.
 - **Pillow** — image handling.
 - **Matplotlib** — crop activity chart grouped by label source.
-- **Scikit-learn** — machine-learning utilities.
 
 ## Datasets and data sources
 
-CropCare AI uses publicly available plant-leaf image datasets as data sources for model development and evaluation. The links below point to the original dataset repositories and distribution pages.
+The project used two public leaf-image sources during model development.
 
-### 1. PlantVillage
+| Dataset | Images |
+| --- | --- |
+| [PlantVillage on GitHub](https://github.com/spMohanty/PlantVillage-Dataset) | Labelled healthy and diseased leaves, mainly photographed under controlled conditions |
+| [Cropped PlantDoc on GitHub](https://github.com/pratikkayal/PlantDoc-Dataset) | Cropped leaf images from more varied real-world settings |
 
-- **GitHub repository:** https://github.com/spMohanty/PlantVillage-Dataset
-- **Hugging Face dataset:** https://huggingface.co/datasets/mohanty/PlantVillage
-- Contains labelled images of healthy and diseased plant leaves. The repository documents colour, grayscale and segmented image versions.
-
-### 2. PlantDoc
-
-- **Cropped-PlantDoc classification dataset:** https://github.com/pratikkayal/PlantDoc-Dataset
-- **PlantDoc object-detection dataset:** https://github.com/pratikkayal/PlantDoc-Object-Detection-Dataset
-- The PlantDoc paper repository describes 2,598 images across 13 plant species and up to 17 disease classes. The object-detection dataset is provided separately.
-
-**Dataset note:** These are external dataset sources; the full datasets are not stored in this GitHub repository. Refer to each source's README and licence before downloading, redistributing or using its data. Dataset class names and splits should be checked against the labels and preprocessing used by the CropCare AI models.
+The report lists **32,428 training images**. The full datasets and original split manifests are external to this repository.
 
 ## Repository structure
 
@@ -68,6 +59,8 @@ CropCare---AI/
 ├── history_analytics.py       # Session data, filters and summaries
 ├── history_charts.py          # Matplotlib chart
 ├── history_dashboard.py       # Streamlit analytics controls
+├── train_cropcare.py          # Optional MobileNetV2 training experiments
+├── training_optimizers.py     # Eight Keras optimizer options
 ├── tests/                     # Analytics and Streamlit checks
 ├── requirements.txt
 ├── run_cropcare.bat          # Windows launcher (expects a local venv/)
@@ -192,7 +185,17 @@ The tests cover aggregation, filtered totals, unknown and empty records, confide
 
 ## Models and class labels
 
-The `models/` directory contains the main application model, a crop validator and the corresponding class-name JSON file. The expanded training-output directories contain additional model artefacts and class-name data. Use the model and class mapping expected by the application code; the labels in a JSON file must match the output order of its associated model.
+| Role | Checkpoint | Input | Output |
+| --- | --- | --- | --- |
+| Active classifier | `expanded_training_output_v2/cropcare_33class_best.keras` | 160 × 160 RGB | 33 scores using the adjacent `class_names.json` |
+| Active crop screening | `models/crop_validator.keras` | 160 × 160 RGB | One screening score |
+| Earlier classifier | `models/best_cropcare_model.keras` | 224 × 224 RGB | Eight classes |
+
+The report and slides describe ImageNet transfer learning and fine-tuning the last 30 MobileNetV2 layers. The documented baseline used Adam, batch size 32, an initial learning rate of `0.001` and a fine-tuning rate of `0.00001`. The active V2 classifier's saved configuration records Adam at approximately `0.000003`. The app pins TensorFlow 2.18.0 for deployment. The report lists TensorFlow 2.21 for model development.
+
+**Why 160 × 160?** It matches the deployed models and processes 25,600 pixels per image. At 224 × 224, that rises to 50,176 pixels, about 1.96 times as many. Higher resolution can retain finer leaf detail at greater compute and memory cost. Trying it requires a compatible model and measured results on the same split. [Keras MobileNetV2 documentation](https://keras.io/api/applications/mobilenet/mobilenet_models/)
+
+For the eight optimizer options and evaluation procedure, see [Training experiments](docs/training.md).
 
 ## Project milestones
 
