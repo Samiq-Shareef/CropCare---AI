@@ -25,16 +25,18 @@ CropCare AI is a machine-learning-based application intended to help users ident
 - Use a trained TensorFlow/Keras model to classify supported leaf categories.
 - Display the predicted class through the application.
 - Keep model files and their class-name mapping in the repository.
-- Provide a user interface designed for CropCare AI.
+- Review recent analyses in the session history and explore them in the analytics panel.
+- Filter activity by predicted crop and label source, then download the filtered data as CSV.
 
 ## Technologies used
 
 - **Python** — application logic.
 - **Streamlit** — interactive web interface.
 - **TensorFlow / Keras** — loading and running trained classification models.
-- **NumPy** — numerical operations.
+- **NumPy** — numerical operations and mean model confidence.
+- **Pandas** — analytics tables, filters, grouped counts and CSV export.
 - **Pillow** — image handling.
-- **Matplotlib** — visualisation support.
+- **Matplotlib** — crop activity chart grouped by label source.
 - **Scikit-learn** — machine-learning utilities.
 
 ## Datasets and data sources
@@ -63,6 +65,10 @@ CropCare---AI/
 ├── app_redesigned.py
 ├── app.py                    # Main bilingual English/Kannada Streamlit application
 ├── app_redesigned23.py       # Previous redesigned version
+├── history_analytics.py       # Session data, filters and summaries
+├── history_charts.py          # Matplotlib chart
+├── history_dashboard.py       # Streamlit analytics controls
+├── tests/                     # Analytics and Streamlit checks
 ├── requirements.txt
 ├── run_cropcare.bat          # Windows launcher (expects a local venv/)
 ├── models/
@@ -150,7 +156,27 @@ The language selector is in the sidebar. The app loads the 33-class disease mode
 
 Streamlit will print a local URL (usually `http://localhost:8501`) to open in your browser.
 
-**Windows launcher:** after creating the local `venv` and installing the dependencies into it, you can also double-click `run_cropcare.bat`. The batch file specifically looks for `venv\Scripts\python.exe` and starts `app_redesigned23.py`.
+**Windows launcher:** after creating the local `venv` and installing the dependencies into it, you can also double-click `run_cropcare.bat`. The batch file specifically looks for `venv\Scripts\python.exe` and starts the bilingual `app.py`.
+
+## Explore session analytics
+
+1. Upload a supported leaf photograph and run an analysis.
+2. Select **Analytics** in the sidebar or scroll past **Prediction history**.
+3. Filter by **Predicted crop** or **Label source**. The crop comes from the model prediction. A manually selected demo label is counted separately from an AI label.
+4. Check **Mean AI confidence** and its sample count. This is an average of valid scores from model-labelled records, not a measurement of correctness or disease severity.
+5. Select **Download filtered CSV** to save the displayed subset. The export includes analysis metadata and omits thumbnails and uploaded images.
+
+The analytics panel reads the current Streamlit session. Use **Clear History** to reset the existing timeline and analytics together. The new controls and explanations follow the language selector. Chart legends and model data labels are in English.
+
+## Run the checks
+
+From the repository root with the virtual environment active:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The tests cover aggregation, filtered totals, unknown and empty records, confidence handling, chart counts, and Streamlit state changes. See [release preparation](docs/release-checklist.md) for the checks that must be rerun after the M3 branches are integrated.
 
 ## Models and class labels
 
@@ -161,6 +187,8 @@ The `models/` directory contains the main application model, a crop validator an
 - [x] **M0 — Repository setup:** project repository and initial application assets are present.
 - [x] **M1 — Working console program:** `main.py` records crop-health observations, applies transparent rule-based risk guidance, stores entries in a list of dictionaries, and prints a formatted report. It uses only Unit 1 constructs and contains no functions, classes or imports.
 - [x] **README team table:** names, SRNs and GitHub usernames added; verify all handles with the team before submission.
+- [ ] **M3 — Reliability and persistent records:** validate and review the separate validation and persistence pull requests.
+- [ ] **M4 — Analytics and handoff:** review the analytics pull request, rerun integrated checks after M3, and prepare the release.
 - [ ] **Team contribution:** every group member must make at least one meaningful commit under their own GitHub account.
 - [ ] **Submission check:** push all required files and verify that the repository is visible on GitHub.
 
