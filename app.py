@@ -11,6 +11,8 @@ import streamlit as st
 import tensorflow as tf
 from PIL import Image
 
+from history_dashboard import render_history_dashboard
+
 
 # ==================================================
 # 1. PAGE CONFIGURATION
@@ -1533,6 +1535,10 @@ if st.session_state.history:
 
 else:
     html('<div class="empty">No predictions yet. Upload a leaf above to run your first analysis.</div>')
+
+
+# ==================================================
+render_history_dashboard(st.session_state.history)
 
 
 # ==================================================
