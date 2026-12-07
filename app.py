@@ -10,9 +10,12 @@ import numpy as np
 import streamlit as st
 import tensorflow as tf
 from PIL import Image
-
 from history_dashboard import render_history_dashboard
-
+from validation import (
+    ValidationError,
+    validate_uploaded_image,
+    validate_manual_choice,
+)
 
 # ==================================================
 # 1. PAGE CONFIGURATION
@@ -953,19 +956,35 @@ with ws_left:
         type=["jpg", "jpeg", "png"],
         label_visibility="collapsed"
     )
-
     if uploaded_file is not None:
         try:
-            image = Image.open(uploaded_file).convert("RGB")
+            # Validate the uploaded file before displaying or processing it.
+            image = validate_uploaded_image(uploaded_file)
+
             html(viewport(
                 image_to_data_uri(image),
                 f"Uploaded Image · {esc(uploaded_file.name)}",
                 f"{image.size[0]} x {image.size[1]} px"
             ))
-        except Exception as error:
+
+        except ValidationError as error:
+            image = None
+
             st.error(
-                f"Unable to process image: {error}"
+                f"{error.english_message}\n\n"
+                f"{error.kannada_message}"
             )
+
+        except Exception:
+            image = None
+
+            st.error(
+                "Unable to read the uploaded image. "
+                "Please try another JPG or PNG image.\n\n"
+                "ಅಪ್‌ಲೋಡ್ ಮಾಡಿದ ಚಿತ್ರವನ್ನು ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. "
+                "ದಯವಿಟ್ಟು ಬೇರೆ JPG ಅಥವಾ PNG ಚಿತ್ರವನ್ನು ಪ್ರಯತ್ನಿಸಿ."
+            )
+
 
 with ws_right:
     ready_class = " ready" if image is not None else ""
@@ -1039,6 +1058,18 @@ if image is not None:
         loader_slot = st.empty()
 
         if detect_clicked:
+            # Validate the manual selection before running either model.
+            try:
+                selected_demo_label = validate_manual_choice(
+                    selected_demo_label,
+                    demo_label_options
+                )
+            except ValidationError as error:
+                st.error(
+                    f"{error.english_message}\n\n"
+                    f"{error.kannada_message}"
+                )
+                st.stop()
 
             # ------------------------------------------
             # STAGE 1: IMAGE VALIDATION
