@@ -780,6 +780,7 @@ with st.sidebar:
     <a class="snav" href="#crops" target="_self">{ico('grid')}Supported crops</a>
     <a class="snav" href="#detect" target="_self">{ico('scan')}Analysis workspace</a>
     <a class="snav" href="#history" target="_self">{ico('clock')}Session history</a>
+    <a class="snav" href="#analytics" target="_self">{ico('grid')}Analytics / ವಿಶ್ಲೇಷಣೆ</a>
     <div class="s-label">Language / ಭಾಷೆ</div>
     """, target=st.sidebar)
 
@@ -1538,7 +1539,7 @@ else:
 
 
 # ==================================================
-render_history_dashboard(st.session_state.history)
+render_history_dashboard(st.session_state.history, is_kannada=is_kannada)
 
 
 # ==================================================
