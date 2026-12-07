@@ -1538,7 +1538,6 @@ else:
     html('<div class="empty">No predictions yet. Upload a leaf above to run your first analysis.</div>')
 
 
-# ==================================================
 render_history_dashboard(st.session_state.history, is_kannada=is_kannada)
 
 

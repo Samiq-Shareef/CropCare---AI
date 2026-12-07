@@ -40,6 +40,7 @@ KANNADA = {
     "Confidence samples: {valid} of {total} AI labels.": (
         "ವಿಶ್ವಾಸದ ಮಾದರಿಗಳು: {total} AI ಫಲಿತಾಂಶಗಳಲ್ಲಿ {valid}."
     ),
+    "Download filtered CSV": "ಫಿಲ್ಟರ್ ಮಾಡಿದ CSV ಅನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
     "Crop activity by label source": "ಫಲಿತಾಂಶದ ಮೂಲದ ಪ್ರಕಾರ ಬೆಳೆಯ ಚಟುವಟಿಕೆ",
 }
 
@@ -94,3 +95,10 @@ def render_history_dashboard(records, *, is_kannada=False):
         crop_counts(filtered),
         {"axis": "Analyses", MODEL: "AI labels", MANUAL: "Manual labels", UNKNOWN: "Unknown"},
     ))
+    st.download_button(
+        tr("Download filtered CSV"),
+        filtered.to_csv(index=False).encode("utf-8"),
+        file_name="cropcare-session-analytics.csv",
+        mime="text/csv",
+        key="analytics_download",
+    )
