@@ -226,6 +226,17 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--lime); outline-
 .demo-h { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: #fff; margin: 0 0 .3rem; }
 
 /* ---------- Native widgets on dark ---------- */
+.st-key-session_analytics [data-testid="stWidgetLabel"] p,
+.st-key-session_analytics [data-testid="stMetricLabel"] p,
+.st-key-session_analytics [data-testid="stMetricValue"] { color: var(--ivory); }
+.st-key-session_analytics [data-testid="stMetric"] { padding: .7rem .9rem; }
+.st-key-session_analytics [data-testid="stDownloadButton"] button {
+    color: var(--ivory); border-color: var(--line); background: var(--glass-2);
+}
+.st-key-session_analytics [data-testid="stDownloadButton"] button:hover {
+    color: var(--lime); border-color: var(--lime);
+}
+.st-key-session_analytics [data-testid="stImage"] img { border-radius: 14px; }
 .stButton > button, [data-testid="stBaseButton-secondary"] { border-radius: 999px; font-weight: 700; padding: .7rem 1.5rem; color: var(--ivory); border: 1px solid rgba(255,255,255,.2); background: var(--glass-2); backdrop-filter: blur(12px); transition: all .25s var(--ease); }
 .stButton > button:hover, [data-testid="stBaseButton-secondary"]:hover { border-color: var(--lime); color: var(--lime); transform: translateY(-2px); }
 .stButton > button[kind="primary"], [data-testid="stBaseButton-primary"] { background: linear-gradient(135deg, #d6ff4a, #9fe870) !important; color: #06251a !important; border: none !important; padding: 1.1rem 1.4rem; font-size: 1.08rem; box-shadow: 0 18px 44px -10px rgba(198,244,50,.6), inset 0 1px 0 rgba(255,255,255,.65); }
@@ -1538,7 +1549,8 @@ else:
     html('<div class="empty">No predictions yet. Upload a leaf above to run your first analysis.</div>')
 
 
-render_history_dashboard(st.session_state.history, is_kannada=is_kannada)
+with st.container(key="session_analytics"):
+    render_history_dashboard(st.session_state.history, is_kannada=is_kannada)
 
 
 # ==================================================
