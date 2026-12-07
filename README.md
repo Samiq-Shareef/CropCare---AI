@@ -146,7 +146,11 @@ streamlit run app.py
 
 The language selector is in the sidebar. The app loads the 33-class disease model and class labels from `expanded_training_output_v2/`, and the crop-image validator from `models/`. The optional hero photograph at `assets/hero.jpg` is not required; the app generates its own illustration when that file is absent.
 
-### 6. Deploy on Streamlit Community Cloud
+### 6. Run in GitHub Codespaces
+
+Open the repository in Codespaces. The development container installs the dependencies and starts the bilingual app on port 8501.
+
+### 7. Deploy on Streamlit Community Cloud
 
 1. Open [Streamlit Community Cloud](https://share.streamlit.io/) and sign in with GitHub.
 2. Choose **Create app** → **Yup, I have an app**.
