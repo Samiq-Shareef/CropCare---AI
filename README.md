@@ -6,7 +6,7 @@ Python Programming and Applications — Course Project
 III Semester B.Tech. Robotics & AI, School of ECE  
 REVA University
 
-## Team
+## Project team
 
 | Name | SRN | GitHub username |
 |---|---|---|
@@ -17,7 +17,7 @@ REVA University
 
 ## What this project does
 
-CropCare AI is a machine-learning-based application intended to help users identify crop leaves and recognise possible diseases from leaf images. The user provides an image through the application, and the trained image-classification model analyses it and displays a predicted class. The repository includes a Streamlit interface, TensorFlow/Keras model files, and class-name data used by the application. The project is intended as a student prototype and its predictions should be treated as decision-support information, not as a substitute for confirmation by an agricultural expert.
+CropCare AI is a Python course project that analyses leaf photographs from nine crops and predicts one of 33 crop-health classes. The Streamlit app accepts an image, runs crop screening and MobileNetV2 classification, and displays the predicted condition, confidence, top alternatives and session history. The M1 console exercise remains available through `main.py`.
 
 ## Main features
 
@@ -25,35 +25,28 @@ CropCare AI is a machine-learning-based application intended to help users ident
 - Use a trained TensorFlow/Keras model to classify supported leaf categories.
 - Display the predicted class through the application.
 - Keep model files and their class-name mapping in the repository.
-- Provide a user interface designed for CropCare AI.
+- Review recent analyses in the session history and explore them in the analytics panel.
+- Filter activity by predicted crop and label source, then download the filtered data as CSV.
 
 ## Technologies used
 
-- **Python** — application logic.
-- **Streamlit** — interactive web interface.
+- **Python and Streamlit** — application logic, interactive inputs, results and the analytics dashboard. The Python source embeds HTML and CSS for visual styling. Streamlit supplies the browser frontend, so there is no separate frontend application.
 - **TensorFlow / Keras** — loading and running trained classification models.
-- **NumPy** — numerical operations.
+- **NumPy** — numerical operations and mean model confidence.
+- **Pandas** — analytics tables, filters, grouped counts and CSV export.
 - **Pillow** — image handling.
-- **Matplotlib** — visualisation support.
-- **Scikit-learn** — machine-learning utilities.
+- **Matplotlib** — crop activity chart grouped by label source.
 
 ## Datasets and data sources
 
-CropCare AI uses publicly available plant-leaf image datasets as data sources for model development and evaluation. The links below point to the original dataset repositories and distribution pages.
+The project used two public leaf-image sources during model development.
 
-### 1. PlantVillage
+| Dataset | Images |
+| --- | --- |
+| [PlantVillage on GitHub](https://github.com/spMohanty/PlantVillage-Dataset) | Labelled healthy and diseased leaves, mainly photographed under controlled conditions |
+| [Cropped PlantDoc on GitHub](https://github.com/pratikkayal/PlantDoc-Dataset) | Cropped leaf images from more varied real-world settings |
 
-- **GitHub repository:** https://github.com/spMohanty/PlantVillage-Dataset
-- **Hugging Face dataset:** https://huggingface.co/datasets/mohanty/PlantVillage
-- Contains labelled images of healthy and diseased plant leaves. The repository documents colour, grayscale and segmented image versions.
-
-### 2. PlantDoc
-
-- **Cropped-PlantDoc classification dataset:** https://github.com/pratikkayal/PlantDoc-Dataset
-- **PlantDoc object-detection dataset:** https://github.com/pratikkayal/PlantDoc-Object-Detection-Dataset
-- The PlantDoc paper repository describes 2,598 images across 13 plant species and up to 17 disease classes. The object-detection dataset is provided separately.
-
-**Dataset note:** These are external dataset sources; the full datasets are not stored in this GitHub repository. Refer to each source's README and licence before downloading, redistributing or using its data. Dataset class names and splits should be checked against the labels and preprocessing used by the CropCare AI models.
+The report lists **32,428 training images**. The full datasets and original split manifests are external to this repository.
 
 ## Repository structure
 
@@ -63,6 +56,12 @@ CropCare---AI/
 ├── app_redesigned.py
 ├── app.py                    # Main bilingual English/Kannada Streamlit application
 ├── app_redesigned23.py       # Previous redesigned version
+├── history_analytics.py       # Session data, filters and summaries
+├── history_charts.py          # Matplotlib chart
+├── history_dashboard.py       # Streamlit analytics controls
+├── train_cropcare.py          # Optional MobileNetV2 training experiments
+├── training_optimizers.py     # Eight Keras optimizer options
+├── tests/                     # Analytics and Streamlit checks
 ├── requirements.txt
 ├── run_cropcare.bat          # Windows launcher (expects a local venv/)
 ├── models/
@@ -140,7 +139,11 @@ streamlit run app.py
 
 The language selector is in the sidebar. The app loads the 33-class disease model and class labels from `expanded_training_output_v2/`, and the crop-image validator from `models/`. The optional hero photograph at `assets/hero.jpg` is not required; the app generates its own illustration when that file is absent.
 
-### 6. Deploy on Streamlit Community Cloud
+### 6. Run in GitHub Codespaces
+
+Open the repository in Codespaces. The development container installs the dependencies and starts the bilingual app on port 8501.
+
+### 7. Deploy on Streamlit Community Cloud
 
 1. Open [Streamlit Community Cloud](https://share.streamlit.io/) and sign in with GitHub.
 2. Choose **Create app** → **Yup, I have an app**.
@@ -150,17 +153,57 @@ The language selector is in the sidebar. The app loads the 33-class disease mode
 
 Streamlit will print a local URL (usually `http://localhost:8501`) to open in your browser.
 
-**Windows launcher:** after creating the local `venv` and installing the dependencies into it, you can also double-click `run_cropcare.bat`. The batch file specifically looks for `venv\Scripts\python.exe` and starts `app_redesigned23.py`.
+**Windows launcher:** after creating the local `venv` and installing the dependencies into it, you can also double-click `run_cropcare.bat`. The batch file specifically looks for `venv\Scripts\python.exe` and starts the bilingual `app.py`.
+
+## Explore session analytics
+
+1. Upload a supported leaf photograph and run an analysis.
+2. Select **Analytics** in the sidebar or scroll past **Prediction history**.
+3. Filter by **Predicted crop** or **Label source**. The crop comes from the model prediction. A manually selected demo label is counted separately from an AI label.
+4. Check **Mean AI confidence** and its sample count. This is an average of valid scores from model-labelled records, not a measurement of correctness or disease severity.
+5. Open **View chart data** to read the plotted counts in a table. Select **Download filtered CSV** to save the displayed subset. The export includes analysis metadata and omits thumbnails and uploaded images.
+
+The analytics panel reads the current Streamlit session. Use **Clear History** to reset the existing timeline and analytics together. The new controls and explanations follow the language selector. Chart legends and model data labels are in English.
+
+### Screenshots
+
+The screenshots show the running app after two analyses of a synthetic test image: one model label and one manual demo selection. The scores illustrate the interface and do not measure model accuracy.
+
+![English session analytics with filters, metrics, a stacked chart and CSV download](docs/screenshots/session-analytics.png)
+
+[View the Kannada interface](docs/screenshots/session-analytics-kannada.png)
+
+## Run the checks
+
+From the repository root with the virtual environment active:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The tests cover aggregation, filtered totals, unknown and empty records, confidence handling, chart counts, and Streamlit state changes. See [release preparation](docs/release-checklist.md) for the checks that must be rerun after the M3 branches are integrated.
 
 ## Models and class labels
 
-The `models/` directory contains the main application model, a crop validator and the corresponding class-name JSON file. The expanded training-output directories contain additional model artefacts and class-name data. Use the model and class mapping expected by the application code; the labels in a JSON file must match the output order of its associated model.
+| Role | Checkpoint | Input | Output |
+| --- | --- | --- | --- |
+| Active classifier | `expanded_training_output_v2/cropcare_33class_best.keras` | 160 × 160 RGB | 33 scores using the adjacent `class_names.json` |
+| Active crop screening | `models/crop_validator.keras` | 160 × 160 RGB | One screening score |
+| Earlier classifier | `models/best_cropcare_model.keras` | 224 × 224 RGB | Eight classes |
+
+The report and slides describe ImageNet transfer learning and fine-tuning the last 30 MobileNetV2 layers. The documented baseline used Adam, batch size 32, an initial learning rate of `0.001` and a fine-tuning rate of `0.00001`. The active V2 classifier's saved configuration records Adam at approximately `0.000003`. The app pins TensorFlow 2.18.0 for deployment. The report lists TensorFlow 2.21 for model development.
+
+**Why 160 × 160?** It matches the deployed models and processes 25,600 pixels per image. At 224 × 224, that rises to 50,176 pixels, about 1.96 times as many. Higher resolution can retain finer leaf detail at greater compute and memory cost. Trying it requires a compatible model and measured results on the same split. [Keras MobileNetV2 documentation](https://keras.io/api/applications/mobilenet/mobilenet_models/)
+
+For the eight optimizer options and evaluation procedure, see [Training experiments](docs/training.md).
 
 ## Project milestones
 
 - [x] **M0 — Repository setup:** project repository and initial application assets are present.
 - [x] **M1 — Working console program:** `main.py` records crop-health observations, applies transparent rule-based risk guidance, stores entries in a list of dictionaries, and prints a formatted report. It uses only Unit 1 constructs and contains no functions, classes or imports.
 - [x] **README team table:** names, SRNs and GitHub usernames added; verify all handles with the team before submission.
+- [ ] **M3 — Reliability and persistent records:** validate and review the separate validation and persistence pull requests.
+- [ ] **M4 — Analytics and handoff:** review the analytics pull request, rerun integrated checks after M3, and prepare the release.
 - [ ] **Team contribution:** every group member must make at least one meaningful commit under their own GitHub account.
 - [ ] **Submission check:** push all required files and verify that the repository is visible on GitHub.
 

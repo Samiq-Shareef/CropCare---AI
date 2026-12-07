@@ -10,6 +10,7 @@ import numpy as np
 import streamlit as st
 import tensorflow as tf
 from PIL import Image
+from history_dashboard import render_history_dashboard
 from validation import (
     ValidationError,
     validate_uploaded_image,
@@ -228,6 +229,20 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--lime); outline-
 .demo-h { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: #fff; margin: 0 0 .3rem; }
 
 /* ---------- Native widgets on dark ---------- */
+.st-key-session_analytics [data-testid="stWidgetLabel"] p,
+.st-key-session_analytics [data-testid="stMetricLabel"] p,
+.st-key-session_analytics [data-testid="stMetricValue"] { color: var(--ivory); }
+.st-key-session_analytics [data-testid="stMetric"] { padding: .7rem .9rem; }
+.st-key-session_analytics .analytics-download {
+    display: inline-block; padding: .65rem 1rem; border-radius: 999px;
+    color: var(--ivory); border: 1px solid var(--line);
+    background: var(--glass-2); text-decoration: none; font-weight: 700;
+}
+.st-key-session_analytics .analytics-download:hover,
+.st-key-session_analytics .analytics-download:focus-visible {
+    color: var(--lime); border-color: var(--lime);
+}
+.st-key-session_analytics [data-testid="stImage"] img { border-radius: 14px; }
 .stButton > button, [data-testid="stBaseButton-secondary"] { border-radius: 999px; font-weight: 700; padding: .7rem 1.5rem; color: var(--ivory); border: 1px solid rgba(255,255,255,.2); background: var(--glass-2); backdrop-filter: blur(12px); transition: all .25s var(--ease); }
 .stButton > button:hover, [data-testid="stBaseButton-secondary"]:hover { border-color: var(--lime); color: var(--lime); transform: translateY(-2px); }
 .stButton > button[kind="primary"], [data-testid="stBaseButton-primary"] { background: linear-gradient(135deg, #d6ff4a, #9fe870) !important; color: #06251a !important; border: none !important; padding: 1.1rem 1.4rem; font-size: 1.08rem; box-shadow: 0 18px 44px -10px rgba(198,244,50,.6), inset 0 1px 0 rgba(255,255,255,.65); }
@@ -621,12 +636,12 @@ DISEASE_THRESHOLD = 0.60
 
 @st.cache_resource
 def load_disease_model():
-    return tf.keras.models.load_model(DISEASE_MODEL_PATH)
+    return tf.keras.models.load_model(DISEASE_MODEL_PATH, compile=False)
 
 
 @st.cache_resource
 def load_validator_model():
-    return tf.keras.models.load_model(VALIDATOR_MODEL_PATH)
+    return tf.keras.models.load_model(VALIDATOR_MODEL_PATH, compile=False)
 
 
 @st.cache_data
@@ -782,6 +797,7 @@ with st.sidebar:
     <a class="snav" href="#crops" target="_self">{ico('grid')}Supported crops</a>
     <a class="snav" href="#detect" target="_self">{ico('scan')}Analysis workspace</a>
     <a class="snav" href="#history" target="_self">{ico('clock')}Session history</a>
+    <a class="snav" href="#analytics" target="_self">{ico('grid')}Analytics / ವಿಶ್ಲೇಷಣೆ</a>
     <div class="s-label">Language / ಭಾಷೆ</div>
     """, target=st.sidebar)
 
@@ -940,34 +956,34 @@ with ws_left:
         type=["jpg", "jpeg", "png"],
         label_visibility="collapsed"
     )
-if uploaded_file is not None:
-    try:
-        # Validate the uploaded file before displaying or processing it.
-        image = validate_uploaded_image(uploaded_file)
+    if uploaded_file is not None:
+        try:
+            # Validate the uploaded file before displaying or processing it.
+            image = validate_uploaded_image(uploaded_file)
 
-        html(viewport(
-            image_to_data_uri(image),
-            f"Uploaded Image · {esc(uploaded_file.name)}",
-            f"{image.size[0]} x {image.size[1]} px"
-        ))
+            html(viewport(
+                image_to_data_uri(image),
+                f"Uploaded Image · {esc(uploaded_file.name)}",
+                f"{image.size[0]} x {image.size[1]} px"
+            ))
 
-    except ValidationError as error:
-        image = None
+        except ValidationError as error:
+            image = None
 
-        st.error(
-            f"{error.english_message}\n\n"
-            f"{error.kannada_message}"
-        )
+            st.error(
+                f"{error.english_message}\n\n"
+                f"{error.kannada_message}"
+            )
 
-    except Exception:
-        image = None
+        except Exception:
+            image = None
 
-        st.error(
-            "Unable to read the uploaded image. "
-            "Please try another JPG or PNG image.\n\n"
-            "ಅಪ್‌ಲೋಡ್ ಮಾಡಿದ ಚಿತ್ರವನ್ನು ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. "
-            "ದಯವಿಟ್ಟು ಬೇರೆ JPG ಅಥವಾ PNG ಚಿತ್ರವನ್ನು ಪ್ರಯತ್ನಿಸಿ."
-        )
+            st.error(
+                "Unable to read the uploaded image. "
+                "Please try another JPG or PNG image.\n\n"
+                "ಅಪ್‌ಲೋಡ್ ಮಾಡಿದ ಚಿತ್ರವನ್ನು ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. "
+                "ದಯವಿಟ್ಟು ಬೇರೆ JPG ಅಥವಾ PNG ಚಿತ್ರವನ್ನು ಪ್ರಯತ್ನಿಸಿ."
+            )
 
 
 with ws_right:
@@ -1042,7 +1058,7 @@ if image is not None:
         loader_slot = st.empty()
 
         if detect_clicked:
-                        # Validate the manual selection before running either model.
+            # Validate the manual selection before running either model.
             try:
                 selected_demo_label = validate_manual_choice(
                     selected_demo_label,
@@ -1163,8 +1179,6 @@ if image is not None:
                 st.stop()
 
             # A selected demo label is explicitly manual. The raw AI output
-            # remains unchanged and is still shown separately in the report.
-                        # A selected demo label is explicitly manual. The raw AI output
             # remains unchanged and is still shown separately in the report.
             manual_correction_used = selected_demo_label != "Use model prediction"
             final_class = (
@@ -1567,6 +1581,10 @@ if st.session_state.history:
 
 else:
     html('<div class="empty">No predictions yet. Upload a leaf above to run your first analysis.</div>')
+
+
+with st.container(key="session_analytics"):
+    render_history_dashboard(st.session_state.history, is_kannada=is_kannada)
 
 
 # ==================================================

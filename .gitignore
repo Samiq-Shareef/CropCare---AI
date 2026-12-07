@@ -35,3 +35,6 @@ venv/
 cropcare-win/
 __pycache__/
 *.pyc
+
+# Local optimizer experiment outputs
+/training_runs/
